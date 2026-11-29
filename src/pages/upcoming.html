@@ -1,0 +1,73 @@
+<!--
+
+=========================================================
+* Volt Free - Bootstrap 5 Dashboard
+=========================================================
+
+* Product Page: https://themesberg.com/product/admin-dashboard/volt-bootstrap-5-dashboard
+* Copyright 2021 Themesberg (https://www.themesberg.com)
+* License (https://themesberg.com/licensing)
+
+* Designed and coded by https://themesberg.com
+
+=========================================================
+
+* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. Please contact us to request a removal.
+
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head> 
+    @@include('./_head.html', {
+        "path": "..",
+        "title": "MeetFlow - Upcoming Meetings"
+    })
+</head>
+
+<body data-protected data-root="..">
+
+        <!-- NOTICE: You can use the _analytics.html partial to include production code specific code & trackers -->
+        @@if (environment === 'production') {
+            @@include('./_analytics_body.html')
+        }
+
+        @@include('./dashboard/_nav.html', {
+            "path": ".."
+        })
+
+        @@include('./dashboard/_sidenav.html', {
+            "path": "..",
+            "page": "upcoming",
+            "page_group": "dashboard"
+        })
+    
+        <main class="content">
+
+            @@include('./dashboard/_topbar.html', {
+                "path": ".."
+            })
+
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
+                <div class="d-block mb-4 mb-md-0"><h1 class="h4">Upcoming Meetings</h1><p class="mb-0" id="upcomingSummary">Your next meetings, grouped by when they start.</p></div>
+                <a href="add-meeting.html" class="btn btn-gray-800 d-inline-flex align-items-center">Add Meeting</a>
+            </div>
+            <div class="card border-0 shadow border-start border-warning border-4 mb-4 d-none" id="awaitingCard">
+                <div class="card-header border-bottom"><h2 class="fs-5 fw-bold mb-0">Needs your confirmation</h2><p class="small text-gray-600 mb-0">You joined these meetings. MeetFlow never marks a meeting completed on its own, so please confirm.</p></div>
+                <div class="card-body"><ul class="list-group list-group-flush" id="awaitingList"></ul></div>
+            </div>
+            <div id="upcomingGroups"></div>
+            @@include('./dashboard/_footer.html', {
+                "path": "..",
+                "classes": "text-dark"
+            })
+        </main>
+
+    @@include('./_scripts.html', {
+        "path": ".."
+    })
+    
+    <script src="../assets/js/meetflow/pages/upcoming.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,91 @@
+<!--
+
+=========================================================
+* Volt Free - Bootstrap 5 Dashboard
+=========================================================
+
+* Product Page: https://themesberg.com/product/admin-dashboard/volt-bootstrap-5-dashboard
+* Copyright 2021 Themesberg (https://www.themesberg.com)
+* License (https://themesberg.com/licensing)
+
+* Designed and coded by https://themesberg.com
+
+=========================================================
+
+* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. Please contact us to request a removal.
+
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head> 
+    @@include('./_head.html', {
+        "path": "..",
+        "title": "MeetFlow - Settings"
+    })
+</head>
+
+<body data-protected data-root="..">
+
+        <!-- NOTICE: You can use the _analytics.html partial to include production code specific code & trackers -->
+        @@if (environment === 'production') {
+            @@include('./_analytics_body.html')
+        }
+
+        @@include('./dashboard/_nav.html', {
+            "path": ".."
+        })
+
+        @@include('./dashboard/_sidenav.html', {
+            "path": "..",
+            "page": "settings",
+            "page_group": "dashboard"
+        })
+    
+        <main class="content">
+
+            @@include('./dashboard/_topbar.html', {
+                "path": ".."
+            })
+
+            <div class="py-4"><h1 class="h4">Settings</h1><p class="mb-0">Manage your profile, reminders and data.</p></div>
+            <div class="row"><div class="col-12 col-xl-8">
+                <div class="card border-0 shadow mb-4"><div class="card-header border-bottom"><h2 class="h5 mb-0">Profile</h2></div><div class="card-body">
+                    <form id="profileForm" novalidate>
+                        <div class="mb-3"><label for="profileName">Full name</label><input type="text" class="form-control" id="profileName" name="name" autocomplete="name"><div class="invalid-feedback"></div></div>
+                        <div class="mb-3"><label for="profileEmail">Email</label><input type="email" class="form-control" id="profileEmail" name="email" autocomplete="email" readonly><div class="invalid-feedback"></div><div class="form-text">Your sign-in email cannot be changed here yet.</div></div>
+                        <button type="submit" class="btn btn-gray-800">Save profile</button>
+                    </form></div></div>
+                <div class="card border-0 shadow mb-4"><div class="card-header border-bottom"><h2 class="h5 mb-0">Change password</h2></div><div class="card-body">
+                    <form id="passwordForm" novalidate>
+                        <div class="mb-3"><label for="pwCurrent">Current password</label><input type="password" class="form-control" id="pwCurrent" name="current" autocomplete="current-password"><div class="invalid-feedback"></div></div>
+                        <div class="mb-3"><label for="pwNew">New password</label><input type="password" class="form-control" id="pwNew" name="password" autocomplete="new-password"><div class="invalid-feedback"></div></div>
+                        <div class="mb-3"><label for="pwConfirm">Confirm new password</label><input type="password" class="form-control" id="pwConfirm" name="confirm" autocomplete="new-password"><div class="invalid-feedback"></div></div>
+                        <button type="submit" class="btn btn-gray-800">Update password</button>
+                    </form></div></div>
+                <div class="card border-0 shadow mb-4"><div class="card-header border-bottom"><h2 class="h5 mb-0">Preferences</h2><p class="small text-gray-600 mb-0">Saved automatically.</p></div><div class="card-body">
+                    <div class="mb-4"><label for="reminderMinutes">Remind me before a meeting starts</label>
+                        <select class="form-select" id="reminderMinutes"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option></select></div>
+                    <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" id="notifSwitch"><label class="form-check-label" for="notifSwitch">In-app notifications</label></div>
+                    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="detectionSwitch"><label class="form-check-label" for="detectionSwitch">Show the link detection demo on the dashboard</label></div>
+                </div></div></div>
+                <div class="col-12 col-xl-4"><div class="card border-0 shadow mb-4"><div class="card-header border-bottom"><h2 class="h5 mb-0">Your data</h2></div><div class="card-body d-grid gap-2">
+                    <p class="small text-gray-600">Everything is stored in this browser only, separately for each account.</p>
+                    <button type="button" class="btn btn-outline-gray-600" id="exportBtn">Export my data (JSON)</button>
+                    <button type="button" class="btn btn-outline-gray-600" id="resetBtn">Reset to sample data</button>
+                    <button type="button" class="btn btn-outline-danger" id="deleteAccountBtn">Delete my account</button>
+                </div></div></div></div>
+            @@include('./dashboard/_footer.html', {
+                "path": "..",
+                "classes": "text-dark"
+            })
+        </main>
+
+    @@include('./_scripts.html', {
+        "path": ".."
+    })
+    
+    <script src="../assets/js/meetflow/pages/settings.js"></script>
+</body>
+
+</html>

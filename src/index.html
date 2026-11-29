@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>MeetFlow - Smart Meeting Management</title>
+
+    <meta
+      name="description"
+      content="Manage all your online meetings in one place. MeetFlow makes scheduling, organising and tracking meetings easier."
+    />
+
+    <link rel="icon" href="assets/img/brand/meetflow.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary: #262b75;
+        --primary-light: #eef0ff;
+        --secondary: #6c63ff;
+        --dark: #171b35;
+        --text: #68718a;
+        --light: #f7f8fc;
+        --white: #ffffff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        color: var(--dark);
+        background: var(--white);
+        line-height: 1.7;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      button {
+        font-family: inherit;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      /* NAVIGATION */
+
+      .navbar {
+        height: 85px;
+        display: flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.96);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid #f0f1f6;
+      }
+
+      .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 23px;
+        font-weight: 800;
+        color: var(--primary);
+      }
+
+      .logo img {
+        width: 38px;
+        height: 38px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 35px;
+      }
+
+      .nav-links a {
+        font-size: 14px;
+        font-weight: 600;
+        color: #596078;
+        transition: 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: var(--secondary);
+      }
+
+      .nav-buttons {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .login-btn {
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 13px 25px;
+        border-radius: 9px;
+        font-size: 14px;
+        font-weight: 700;
+        transition: 0.3s;
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: var(--secondary);
+        transform: translateY(-3px);
+      }
+
+      .btn-outline {
+        border: 1px solid #dfe1ee;
+        color: var(--primary);
+      }
+
+      .btn-outline:hover {
+        border-color: var(--secondary);
+        color: var(--secondary);
+      }
+
+      .menu-toggle {
+        display: none;
+        font-size: 25px;
+        border: none;
+        background: none;
+        cursor: pointer;
+        color: var(--primary);
+      }
+
+      /* HERO */
+
+      .hero {
+        padding: 105px 0 100px;
+        background:
+          radial-gradient(circle at 85% 20%, #e9eaff 0, transparent 32%),
+          linear-gradient(120deg, #f8f9ff, #ffffff);
+        overflow: hidden;
+      }
+
+      .hero-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 65px;
+      }
+
+      .hero-badge {
+        display: inline-block;
+        padding: 8px 15px;
+        background: #eceeff;
+        color: var(--primary);
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 25px;
+      }
+
+      .hero h1 {
+        font-size: clamp(38px, 5vw, 59px);
+        line-height: 1.15;
+        font-weight: 800;
+        letter-spacing: -2.5px;
+        margin-bottom: 25px;
+      }
+
+      .hero h1 span {
+        color: var(--secondary);
+      }
+
+      .hero p {
+        color: var(--text);
+        font-size: 16px;
+        max-width: 510px;
+        margin-bottom: 30px;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .hero-note {
+        margin-top: 22px;
+        font-size: 12px;
+        color: #8990a4;
+      }
+
+      /* DASHBOARD PREVIEW */
+
+      .dashboard-preview {
+        background: white;
+        border: 1px solid #e8e9f3;
+        border-radius: 17px;
+        padding: 20px;
+        box-shadow: 0 25px 70px rgba(38, 43, 117, 0.12);
+        transform: rotate(-2deg);
+      }
+
+      .preview-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+      }
+
+      .preview-top h3 {
+        font-size: 17px;
+      }
+
+      .preview-top span {
+        background: #eef0ff;
+        color: var(--primary);
+        padding: 6px 12px;
+        border-radius: 7px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .preview-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 25px;
+      }
+
+      .stat-card {
+        background: #f7f8fc;
+        padding: 15px 10px;
+        border-radius: 10px;
+      }
+
+      .stat-card small {
+        display: block;
+        color: #8b91a5;
+        font-size: 10px;
+      }
+
+      .stat-card strong {
+        font-size: 23px;
+        color: var(--primary);
+      }
+
+      .meeting-heading {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 13px;
+      }
+
+      .meeting {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 13px 0;
+        border-top: 1px solid #f0f1f5;
+      }
+
+      .meeting-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .meeting-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: #eeeeff;
+        font-size: 17px;
+      }
+
+      .meeting-info strong {
+        display: block;
+        font-size: 12px;
+      }
+
+      .meeting-info small {
+        font-size: 10px;
+        color: #9298a9;
+      }
+
+      .meeting-status {
+        font-size: 10px;
+        font-weight: 700;
+        color: #249b70;
+        background: #e9f9f2;
+        padding: 5px 8px;
+        border-radius: 20px;
+      }
+
+      /* GENERAL SECTIONS */
+
+      section {
+        padding: 95px 0;
+      }
+
+      .section-heading {
+        text-align: center;
+        max-width: 650px;
+        margin: 0 auto 55px;
+      }
+
+      .section-heading span {
+        color: var(--secondary);
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+      }
+
+      .section-heading h2 {
+        font-size: 37px;
+        line-height: 1.25;
+        margin: 12px 0;
+        letter-spacing: -1px;
+      }
+
+      .section-heading p {
+        color: var(--text);
+        font-size: 14px;
+      }
+
+      /* FEATURES */
+
+      .features {
+        background: white;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+      }
+
+      .feature-card {
+        padding: 32px 27px;
+        border: 1px solid #eceef5;
+        border-radius: 14px;
+        transition: 0.3s;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 40px rgba(38, 43, 117, 0.08);
+        border-color: #d9dcff;
+      }
+
+      .feature-icon {
+        width: 52px;
+        height: 52px;
+        display: grid;
+        place-items: center;
+        background: var(--primary-light);
+        border-radius: 12px;
+        font-size: 23px;
+        margin-bottom: 23px;
+      }
+
+      .feature-card h3 {
+        font-size: 17px;
+        margin-bottom: 12px;
+      }
+
+      .feature-card p {
+        color: var(--text);
+        font-size: 13px;
+      }
+
+      /* HOW IT WORKS */
+
+      .how-it-works {
+        background: var(--light);
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+
+      .step {
+        text-align: center;
+        padding: 20px;
+      }
+
+      .step-number {
+        width: 55px;
+        height: 55px;
+        display: grid;
+        place-items: center;
+        background: var(--primary);
+        color: white;
+        font-weight: 800;
+        font-size: 20px;
+        border-radius: 50%;
+        margin: 0 auto 20px;
+      }
+
+      .step h3 {
+        margin-bottom: 10px;
+        font-size: 17px;
+      }
+
+      .step p {
+        color: var(--text);
+        font-size: 13px;
+      }
+
+      /* INTEGRATIONS */
+
+      .integrations {
+        text-align: center;
+      }
+
+      .integration-list {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .integration {
+        border: 1px solid #eceef5;
+        border-radius: 12px;
+        padding: 20px 30px;
+        min-width: 190px;
+        font-size: 15px;
+        font-weight: 700;
+        transition: 0.3s;
+      }
+
+      .integration:hover {
+        border-color: var(--secondary);
+        transform: translateY(-5px);
+      }
+
+      .integration span {
+        display: block;
+        font-size: 25px;
+        margin-bottom: 5px;
+      }
+
+      /* CTA */
+
+      .cta {
+        padding: 80px 0;
+        background: var(--primary);
+        color: white;
+        text-align: center;
+      }
+
+      .cta h2 {
+        font-size: 38px;
+        line-height: 1.3;
+        margin-bottom: 17px;
+      }
+
+      .cta p {
+        color: #d1d4f1;
+        font-size: 14px;
+        margin-bottom: 28px;
+      }
+
+      .cta .btn {
+        background: white;
+        color: var(--primary);
+      }
+
+      .cta .btn:hover {
+        background: #e9eaff;
+        transform: translateY(-3px);
+      }
+
+      /* FOOTER */
+
+      footer {
+        background: #141831;
+        color: white;
+        padding: 60px 0 25px;
+      }
+
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 35px;
+        padding-bottom: 40px;
+      }
+
+      .footer-brand {
+        max-width: 330px;
+      }
+
+      .footer-brand p {
+        font-size: 13px;
+        color: #a7aec6;
+        margin-top: 17px;
+      }
+
+      .footer-links h4 {
+        font-size: 14px;
+        margin-bottom: 15px;
+      }
+
+      .footer-links a {
+        display: block;
+        color: #a7aec6;
+        font-size: 13px;
+        margin-bottom: 10px;
+      }
+
+      .footer-links a:hover {
+        color: white;
+      }
+
+      .copyright {
+        border-top: 1px solid #303550;
+        padding-top: 22px;
+        text-align: center;
+        color: #8991aa;
+        font-size: 12px;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 900px) {
+        .nav-links {
+          gap: 15px;
+        }
+
+        .hero-content {
+          grid-template-columns: 1fr;
+          gap: 50px;
+        }
+
+        .hero-text {
+          text-align: center;
+        }
+
+        .hero-text p {
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        .hero-buttons {
+          justify-content: center;
+        }
+
+        .dashboard-preview {
+          max-width: 600px;
+          margin: auto;
+        }
+
+        .feature-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 650px) {
+        .navbar {
+          height: 75px;
+        }
+
+        .menu-toggle {
+          display: block;
+        }
+
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: 75px;
+          left: 0;
+          width: 100%;
+          background: white;
+          flex-direction: column;
+          padding: 25px;
+          box-shadow: 0 15px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .nav-links.active {
+          display: flex;
+        }
+
+        .nav-buttons {
+          gap: 12px;
+        }
+
+        .nav-buttons .login-btn {
+          display: none;
+        }
+
+        .nav-buttons .btn {
+          padding: 10px 13px;
+          font-size: 11px;
+        }
+
+        .hero {
+          padding: 75px 0;
+        }
+
+        .hero h1 {
+          font-size: 39px;
+          letter-spacing: -1.5px;
+        }
+
+        section {
+          padding: 70px 0;
+        }
+
+        .section-heading h2 {
+          font-size: 29px;
+        }
+
+        .feature-grid,
+        .steps {
+          grid-template-columns: 1fr;
+        }
+
+        .preview-stats {
+          gap: 6px;
+        }
+
+        .stat-card {
+          padding: 10px 6px;
+        }
+
+        .stat-card strong {
+          font-size: 19px;
+        }
+
+        .meeting-info strong {
+          font-size: 10px;
+        }
+
+        .dashboard-preview {
+          padding: 13px;
+        }
+
+        .cta h2 {
+          font-size: 29px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+      <div class="container nav-content">
+        <a href="index.html" class="logo">
+          <img src="assets/img/brand/meetflow.svg" alt="MeetFlow Logo" />
+          MeetFlow
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="#home">Home</a>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#integrations">Integrations</a>
+        </nav>
+
+        <div class="nav-buttons">
+          <a href="pages/examples/sign-in.html" class="login-btn"> Sign In </a>
+
+          <a href="pages/examples/sign-up.html" class="btn btn-primary">
+            Get Started
+          </a>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle">☰</button>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <span class="hero-badge"> ✨ SMARTER MEETINGS START HERE </span>
+
+          <h1>
+            Every Meeting.
+            <span>One Smart Place.</span>
+          </h1>
+
+          <p>
+            Stop switching between platforms to manage your meetings. MeetFlow
+            brings your online meetings, schedules, reminders and meeting
+            history together in one organised workspace.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="pages/examples/sign-up.html" class="btn btn-primary">
+              Get Started for Free →
+            </a>
+
+            <a href="#features" class="btn btn-outline"> Explore Features </a>
+          </div>
+
+          <div class="hero-note">
+            Manage Google Meet, Zoom and Microsoft Teams meetings in one place.
+          </div>
+        </div>
+
+        <!-- DASHBOARD PREVIEW -->
+
+        <div class="dashboard-preview">
+          <div class="preview-top">
+            <h3>Meeting Overview</h3>
+
+            <span>Dashboard Preview</span>
+          </div>
+
+          <div class="preview-stats">
+            <div class="stat-card">
+              <small>Total Meetings</small>
+              <strong>24</strong>
+            </div>
+
+            <div class="stat-card">
+              <small>Upcoming</small>
+              <strong>08</strong>
+            </div>
+
+            <div class="stat-card">
+              <small>Completed</small>
+              <strong>16</strong>
+            </div>
+          </div>
+
+          <h4 class="meeting-heading">Recent Meetings</h4>
+
+          <div class="meeting">
+            <div class="meeting-info">
+              <div class="meeting-icon">📹</div>
+
+              <div>
+                <strong>Team Planning Session</strong>
+                <small>Google Meet · 10:00 AM</small>
+              </div>
+            </div>
+
+            <span class="meeting-status">Upcoming</span>
+          </div>
+
+          <div class="meeting">
+            <div class="meeting-info">
+              <div class="meeting-icon">💻</div>
+
+              <div>
+                <strong>Project Discussion</strong>
+                <small>Zoom · 12:30 PM</small>
+              </div>
+            </div>
+
+            <span class="meeting-status">Upcoming</span>
+          </div>
+
+          <div class="meeting">
+            <div class="meeting-info">
+              <div class="meeting-icon">👥</div>
+
+              <div>
+                <strong>Client Consultation</strong>
+                <small>Microsoft Teams · 2:00 PM</small>
+              </div>
+            </div>
+
+            <span class="meeting-status">Upcoming</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+
+    <section class="features" id="features">
+      <div class="container">
+        <div class="section-heading">
+          <span>Powerful Features</span>
+
+          <h2>Everything You Need to Manage Meetings</h2>
+
+          <p>
+            Stay organised, save time and take control of your online meeting
+            experience with MeetFlow.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon">📅</div>
+
+            <h3>Meeting Management</h3>
+
+            <p>
+              Organise and manage your meetings from different platforms in one
+              convenient workspace.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🔔</div>
+
+            <h3>Smart Reminders</h3>
+
+            <p>
+              Keep track of upcoming meetings and stay informed so you don't
+              miss important sessions.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+
+            <h3>Meeting History</h3>
+
+            <p>
+              Access your previous meetings and keep your meeting activities
+              organised.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🔗</div>
+
+            <h3>Quick Meeting Access</h3>
+
+            <p>
+              Keep your meeting links organised and make it easier to access
+              your online sessions.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">⚙️</div>
+
+            <h3>Personalised Settings</h3>
+
+            <p>
+              Manage your account and customise your workspace according to your
+              preferences.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+
+            <h3>Smart Assistant</h3>
+
+            <p>
+              Get assistance with your meeting organisation through MeetFlow's
+              smart assistant.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+
+    <section class="how-it-works" id="how-it-works">
+      <div class="container">
+        <div class="section-heading">
+          <span>Simple Process</span>
+
+          <h2>Get Started in Three Easy Steps</h2>
+
+          <p>
+            Managing your meetings doesn't have to be complicated. MeetFlow
+            makes it simple.
+          </p>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">01</div>
+
+            <h3>Create Your Account</h3>
+
+            <p>
+              Sign up and create your personal MeetFlow account in just a few
+              steps.
+            </p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">02</div>
+
+            <h3>Organise Your Meetings</h3>
+
+            <p>
+              Add your meeting details and organise your online meetings in one
+              place.
+            </p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">03</div>
+
+            <h3>Stay in Control</h3>
+
+            <p>
+              Track your meetings, manage reminders and access your meeting
+              history.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTEGRATIONS -->
+
+    <section class="integrations" id="integrations">
+      <div class="container">
+        <div class="section-heading">
+          <span>Platform Compatibility</span>
+
+          <h2>Your Favourite Meeting Platforms</h2>
+
+          <p>
+            MeetFlow helps you organise meetings across popular online meeting
+            platforms.
+          </p>
+        </div>
+
+        <div class="integration-list">
+          <div class="integration">
+            <span>📹</span>
+            Google Meet
+          </div>
+
+          <div class="integration">
+            <span>💻</span>
+            Zoom
+          </div>
+
+          <div class="integration">
+            <span>👥</span>
+            Microsoft Teams
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta">
+      <div class="container">
+        <h2>Ready to Make Your Meetings Smarter?</h2>
+
+        <p>
+          Bring your meetings together and experience a more organised way to
+          work.
+        </p>
+
+        <a href="pages/examples/sign-up.html" class="btn">
+          Create Your MeetFlow Account →
+        </a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <a href="index.html" class="logo" style="color: white">
+              <img src="assets/img/brand/meetflow.svg" alt="MeetFlow" />
+
+              MeetFlow
+            </a>
+
+            <p>
+              Your smarter way to organise, manage and keep track of online
+              meetings.
+            </p>
+          </div>
+
+          <div class="footer-links">
+            <h4>Product</h4>
+
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#integrations">Integrations</a>
+          </div>
+
+          <div class="footer-links">
+            <h4>Account</h4>
+
+            <a href="pages/examples/sign-in.html">Sign In</a>
+            <a href="pages/examples/sign-up.html">Create Account</a>
+          </div>
+
+          <div class="footer-links">
+            <h4>Explore</h4>
+
+            <a href="#home">Home</a>
+            <a href="#features">About MeetFlow</a>
+          </div>
+        </div>
+
+        <div class="copyright">
+          © <span id="year"></span> MeetFlow. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+      const menuToggle = document.getElementById("menuToggle");
+
+      const navLinks = document.getElementById("navLinks");
+
+      menuToggle.addEventListener("click", function () {
+        navLinks.classList.toggle("active");
+      });
+
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", function () {
+          navLinks.classList.remove("active");
+        });
+      });
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

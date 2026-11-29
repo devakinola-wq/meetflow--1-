@@ -1,0 +1,74 @@
+<!--
+
+=========================================================
+* Volt Free - Bootstrap 5 Dashboard
+=========================================================
+
+* Product Page: https://themesberg.com/product/admin-dashboard/volt-bootstrap-5-dashboard
+* Copyright 2021 Themesberg (https://www.themesberg.com)
+* License (https://themesberg.com/licensing)
+
+* Designed and coded by https://themesberg.com
+
+=========================================================
+
+* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. Please contact us to request a removal.
+
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head> 
+    @@include('./_head.html', {
+        "path": "..",
+        "title": "MeetFlow - Smart Assistant"
+    })
+</head>
+
+<body data-protected data-root="..">
+
+        <!-- NOTICE: You can use the _analytics.html partial to include production code specific code & trackers -->
+        @@if (environment === 'production') {
+            @@include('./_analytics_body.html')
+        }
+
+        @@include('./dashboard/_nav.html', {
+            "path": ".."
+        })
+
+        @@include('./dashboard/_sidenav.html', {
+            "path": "..",
+            "page": "assistant",
+            "page_group": "dashboard"
+        })
+    
+        <main class="content">
+
+            @@include('./dashboard/_topbar.html', {
+                "path": ".."
+            })
+
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
+                <div class="d-block mb-4 mb-md-0"><h1 class="h4">Smart Assistant</h1><p class="mb-0">Ask about your meetings in plain words. Prototype: it understands a fixed set of commands and uses no AI service.</p></div>
+                <button type="button" class="btn btn-outline-gray-600" id="clearChatBtn">Clear chat</button>
+            </div>
+            <div class="row"><div class="col-12 col-xl-9"><div class="card border-0 shadow mb-4">
+                <div class="card-body" id="chatLog" style="height:420px;overflow-y:auto" aria-live="polite"></div>
+                <div class="card-footer border-top">
+                    <div class="mb-3" id="chatChips"></div>
+                    <form id="chatForm" class="input-group" novalidate><input type="text" class="form-control" id="chatInput" placeholder="Ask something, e.g. Show my meetings today" autocomplete="off" maxlength="200"><button type="submit" class="btn btn-gray-800">Send</button></form>
+                </div></div></div></div>
+            @@include('./dashboard/_footer.html', {
+                "path": "..",
+                "classes": "text-dark"
+            })
+        </main>
+
+    @@include('./_scripts.html', {
+        "path": ".."
+    })
+    
+    <script src="../assets/js/meetflow/pages/assistant.js"></script>
+</body>
+
+</html>

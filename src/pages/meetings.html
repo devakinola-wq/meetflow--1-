@@ -1,0 +1,91 @@
+<!--
+
+=========================================================
+* Volt Free - Bootstrap 5 Dashboard
+=========================================================
+
+* Product Page: https://themesberg.com/product/admin-dashboard/volt-bootstrap-5-dashboard
+* Copyright 2021 Themesberg (https://www.themesberg.com)
+* License (https://themesberg.com/licensing)
+
+* Designed and coded by https://themesberg.com
+
+=========================================================
+
+* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. Please contact us to request a removal.
+
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head> 
+    @@include('./_head.html', {
+        "path": "..",
+        "title": "MeetFlow - All Meetings"
+    })
+</head>
+
+<body data-protected data-root="..">
+
+        <!-- NOTICE: You can use the _analytics.html partial to include production code specific code & trackers -->
+        @@if (environment === 'production') {
+            @@include('./_analytics_body.html')
+        }
+
+        @@include('./dashboard/_nav.html', {
+            "path": ".."
+        })
+
+        @@include('./dashboard/_sidenav.html', {
+            "path": "..",
+            "page": "meetings",
+            "page_group": "dashboard"
+        })
+    
+        <main class="content">
+
+            @@include('./dashboard/_topbar.html', {
+                "path": ".."
+            })
+
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
+                <div class="d-block mb-4 mb-md-0"><h1 class="h4">All Meetings</h1><p class="mb-0">Search, filter and manage every meeting you have saved.</p></div>
+                <a href="add-meeting.html" class="btn btn-gray-800 d-inline-flex align-items-center">Add Meeting</a>
+            </div>
+            <div class="card border-0 shadow mb-4"><div class="card-body"><div class="row g-3">
+                <div class="col-12 col-lg-6"><label class="small" for="searchInput">Search</label>
+                    <input type="search" class="form-control" id="searchInput" placeholder="Search by title, link, description or source"></div>
+                <div class="col-6 col-lg-3"><label class="small" for="platformFilter">Platform</label>
+                    <select class="form-select" id="platformFilter"><option value="all">All platforms</option><option value="google-meet">Google Meet</option><option value="zoom">Zoom</option><option value="teams">Microsoft Teams</option><option value="other">Other</option></select></div>
+                <div class="col-6 col-lg-3"><label class="small" for="statusFilter">Status</label>
+                    <select class="form-select" id="statusFilter"><option value="all">All statuses</option><option value="upcoming">Upcoming</option><option value="ongoing">Ongoing</option><option value="awaiting">Awaiting confirmation</option><option value="completed">Completed</option><option value="missed">Missed</option></select></div>
+            </div></div></div>
+            <div class="card border-0 shadow mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center"><h2 class="fs-5 fw-bold mb-0">Meetings</h2><span class="small text-gray-600" id="resultCount"></span></div>
+                <div class="table-responsive"><table class="table align-items-center table-flush">
+                    <thead class="thead-light"><tr><th class="border-bottom" scope="col">Meeting</th><th class="border-bottom" scope="col">Date &amp; time</th><th class="border-bottom" scope="col">Status</th><th class="border-bottom text-end" scope="col">Actions</th></tr></thead>
+                    <tbody id="meetingsBody"></tbody></table></div>
+            </div>
+            <div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+                <div class="modal-header"><h2 class="h5 modal-title" id="detailsTitle"></h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+                <div class="modal-body" id="detailsBody"></div>
+                <div class="modal-footer flex-wrap justify-content-start">
+                    <button type="button" class="btn btn-gray-800" data-action="join" id="detailsJoin">Join</button>
+                    <button type="button" class="btn btn-secondary" data-action="complete" id="detailsComplete">Mark completed</button>
+                    <button type="button" class="btn btn-outline-gray-600" data-action="edit" id="detailsEdit">Edit</button>
+                    <button type="button" class="btn btn-link text-gray-600 ms-auto" data-bs-dismiss="modal">Close</button>
+                </div></div></div></div>
+            @@include('./dashboard/_footer.html', {
+                "path": "..",
+                "classes": "text-dark"
+            })
+        </main>
+
+    @@include('./_scripts.html', {
+        "path": ".."
+    })
+    
+    <script src="../assets/js/meetflow/pages/meetings.js"></script>
+</body>
+
+</html>

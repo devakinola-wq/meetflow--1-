@@ -1,0 +1,82 @@
+<!--
+
+=========================================================
+* Volt Free - Bootstrap 5 Dashboard
+=========================================================
+
+* Product Page: https://themesberg.com/product/admin-dashboard/volt-bootstrap-5-dashboard
+* Copyright 2021 Themesberg (https://www.themesberg.com)
+* License (https://themesberg.com/licensing)
+
+* Designed and coded by https://themesberg.com
+
+=========================================================
+
+* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. Please contact us to request a removal.
+
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head> 
+    @@include('./_head.html', {
+        "path": "..",
+        "title": "MeetFlow - Add Meeting"
+    })
+</head>
+
+<body data-protected data-root="..">
+
+        <!-- NOTICE: You can use the _analytics.html partial to include production code specific code & trackers -->
+        @@if (environment === 'production') {
+            @@include('./_analytics_body.html')
+        }
+
+        @@include('./dashboard/_nav.html', {
+            "path": ".."
+        })
+
+        @@include('./dashboard/_sidenav.html', {
+            "path": "..",
+            "page": "add-meeting",
+            "page_group": "dashboard"
+        })
+    
+        <main class="content">
+
+            @@include('./dashboard/_topbar.html', {
+                "path": ".."
+            })
+
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
+                <div class="d-block mb-4 mb-md-0"><h1 class="h4" id="pageHeading">Add Meeting</h1><p class="mb-0" id="pageSubheading">Paste a link and MeetFlow will recognise the platform for you.</p></div>
+                <a href="meetings.html" class="btn btn-outline-gray-600">Back to meetings</a>
+            </div>
+            <div class="alert alert-warning d-none" id="notFound" role="alert">That meeting could not be found. It may have been deleted. <a href="meetings.html">Back to meetings</a></div>
+            <div class="row"><div class="col-12 col-xl-8"><div class="card border-0 shadow mb-4"><div class="card-body">
+                <form id="meetingForm" novalidate>
+                    <div class="mb-3"><label for="title">Meeting title</label><input type="text" class="form-control" id="title" name="title" maxlength="100" placeholder="Weekly product sync"><div class="invalid-feedback"></div></div>
+                    <div class="mb-3"><label for="url">Meeting link</label><input type="url" class="form-control" id="url" name="url" placeholder="https://meet.google.com/abc-defg-hij" autocomplete="off"><div class="invalid-feedback"></div>
+                        <div class="form-text">Platform: <span id="platformHint" class="fw-bold">paste a link to detect it</span></div></div>
+                    <div class="row"><div class="col-12 col-sm-6 mb-3"><label for="date">Date</label><input type="date" class="form-control" id="date" name="date"><div class="invalid-feedback"></div></div>
+                        <div class="col-12 col-sm-6 mb-3"><label for="time">Time</label><input type="time" class="form-control" id="time" name="time"><div class="invalid-feedback"></div></div></div>
+                    <div class="mb-3"><label for="description">Description <span class="text-gray-500">(optional)</span></label><textarea class="form-control" id="description" name="description" rows="3" maxlength="500" placeholder="What is this meeting about?"></textarea><div class="invalid-feedback"></div></div>
+                    <div class="mb-4 d-none" id="sourceRow"><label>Source</label><div class="form-control-plaintext" id="sourceText"></div></div>
+                    <div class="d-flex gap-2"><button type="submit" class="btn btn-gray-800" id="saveBtn">Add meeting</button><a href="meetings.html" class="btn btn-outline-gray-600">Cancel</a></div>
+                </form></div></div></div>
+                <div class="col-12 col-xl-4"><div class="card border-0 shadow mb-4"><div class="card-body"><h2 class="h6">Supported platforms</h2>
+                    <p class="small text-gray-600 mb-0">Google Meet, Zoom and Microsoft Teams links are identified automatically. Any other http(s) link is saved as &ldquo;Other&rdquo;.</p></div></div></div></div>
+            @@include('./dashboard/_footer.html', {
+                "path": "..",
+                "classes": "text-dark"
+            })
+        </main>
+
+    @@include('./_scripts.html', {
+        "path": ".."
+    })
+    
+    <script src="../assets/js/meetflow/pages/add-meeting.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,81 @@
+<!--
+
+=========================================================
+* Volt Free - Bootstrap 5 Dashboard
+=========================================================
+
+* Product Page: https://themesberg.com/product/admin-dashboard/volt-bootstrap-5-dashboard
+* Copyright 2021 Themesberg (https://www.themesberg.com)
+* License (https://themesberg.com/licensing)
+
+* Designed and coded by https://themesberg.com
+
+=========================================================
+
+* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. Please contact us to request a removal.
+
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head> 
+    @@include('./_head.html', {
+        "path": "..",
+        "title": "MeetFlow - Meeting History"
+    })
+</head>
+
+<body data-protected data-root="..">
+
+        <!-- NOTICE: You can use the _analytics.html partial to include production code specific code & trackers -->
+        @@if (environment === 'production') {
+            @@include('./_analytics_body.html')
+        }
+
+        @@include('./dashboard/_nav.html', {
+            "path": ".."
+        })
+
+        @@include('./dashboard/_sidenav.html', {
+            "path": "..",
+            "page": "history",
+            "page_group": "dashboard"
+        })
+    
+        <main class="content">
+
+            @@include('./dashboard/_topbar.html', {
+                "path": ".."
+            })
+
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
+                <div class="d-block mb-4 mb-md-0"><h1 class="h4">Meeting History</h1><p class="mb-0">Everything that has happened to your meetings, newest first.</p></div>
+            </div>
+            <div class="card border-0 shadow mb-4"><div class="card-body"><div class="row g-3">
+                <div class="col-12 col-lg-6"><label class="small" for="historySearch">Search</label><input type="search" class="form-control" id="historySearch" placeholder="Search by meeting title"></div>
+                <div class="col-6 col-lg-3"><label class="small" for="typeFilter">Event</label>
+                    <select class="form-select" id="typeFilter"><option value="all">All events</option><option value="added">Added</option><option value="detected">Detected</option><option value="joined">Joined</option><option value="completed">Completed</option><option value="missed">Missed</option><option value="updated">Updated</option><option value="deleted">Deleted</option></select></div>
+                <div class="col-6 col-lg-3"><label class="small" for="historyPlatform">Platform</label>
+                    <select class="form-select" id="historyPlatform"><option value="all">All platforms</option><option value="google-meet">Google Meet</option><option value="zoom">Zoom</option><option value="teams">Microsoft Teams</option><option value="other">Other</option></select></div>
+            </div></div></div>
+            <div class="card border-0 shadow mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center"><h2 class="fs-5 fw-bold mb-0">Activity</h2><span class="small text-gray-600" id="historyCount"></span></div>
+                <div class="table-responsive"><table class="table align-items-center table-flush">
+                    <thead class="thead-light"><tr><th class="border-bottom" scope="col">Event</th><th class="border-bottom" scope="col">Meeting</th><th class="border-bottom" scope="col">Platform</th><th class="border-bottom" scope="col">When</th></tr></thead>
+                    <tbody id="historyBody"></tbody></table></div>
+                <div class="card-footer text-center d-none" id="moreWrap"><button type="button" class="btn btn-sm btn-secondary" id="moreBtn">Show more</button></div>
+            </div>
+            @@include('./dashboard/_footer.html', {
+                "path": "..",
+                "classes": "text-dark"
+            })
+        </main>
+
+    @@include('./_scripts.html', {
+        "path": ".."
+    })
+    
+    <script src="../assets/js/meetflow/pages/history.js"></script>
+</body>
+
+</html>

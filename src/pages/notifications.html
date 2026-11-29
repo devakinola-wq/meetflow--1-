@@ -1,0 +1,72 @@
+<!--
+
+=========================================================
+* Volt Free - Bootstrap 5 Dashboard
+=========================================================
+
+* Product Page: https://themesberg.com/product/admin-dashboard/volt-bootstrap-5-dashboard
+* Copyright 2021 Themesberg (https://www.themesberg.com)
+* License (https://themesberg.com/licensing)
+
+* Designed and coded by https://themesberg.com
+
+=========================================================
+
+* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. Please contact us to request a removal.
+
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head> 
+    @@include('./_head.html', {
+        "path": "..",
+        "title": "MeetFlow - Notifications"
+    })
+</head>
+
+<body data-protected data-root="..">
+
+        <!-- NOTICE: You can use the _analytics.html partial to include production code specific code & trackers -->
+        @@if (environment === 'production') {
+            @@include('./_analytics_body.html')
+        }
+
+        @@include('./dashboard/_nav.html', {
+            "path": ".."
+        })
+
+        @@include('./dashboard/_sidenav.html', {
+            "path": "..",
+            "page": "notifications",
+            "page_group": "dashboard"
+        })
+    
+        <main class="content">
+
+            @@include('./dashboard/_topbar.html', {
+                "path": ".."
+            })
+
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
+                <div class="d-block mb-4 mb-md-0"><h1 class="h4">Notifications</h1><p class="mb-0" id="notifSummary"></p></div>
+                <div><button type="button" class="btn btn-secondary me-2" id="markAllBtn">Mark all as read</button><button type="button" class="btn btn-outline-danger" id="clearAllBtn">Clear all</button></div>
+            </div>
+            <div class="card border-0 shadow mb-4">
+                <div class="card-header border-bottom"><ul class="nav nav-pills"><li class="nav-item"><button type="button" class="nav-link active" data-tab="all">All</button></li><li class="nav-item"><button type="button" class="nav-link" data-tab="unread">Unread</button></li></ul></div>
+                <ul class="list-group list-group-flush" id="notifList"></ul>
+            </div>
+            @@include('./dashboard/_footer.html', {
+                "path": "..",
+                "classes": "text-dark"
+            })
+        </main>
+
+    @@include('./_scripts.html', {
+        "path": ".."
+    })
+    
+    <script src="../assets/js/meetflow/pages/notifications.js"></script>
+</body>
+
+</html>

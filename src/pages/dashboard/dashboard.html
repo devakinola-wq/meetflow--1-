@@ -1,0 +1,160 @@
+<!--
+
+=========================================================
+* Volt Free - Bootstrap 5 Dashboard
+=========================================================
+
+* Product Page: https://themesberg.com/product/admin-dashboard/volt-bootstrap-5-dashboard
+* Copyright 2021 Themesberg (https://www.themesberg.com)
+* License (https://themesberg.com/licensing)
+
+* Designed and coded by https://themesberg.com
+
+=========================================================
+
+* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. Please contact us to request a removal.
+
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head> 
+    @@include('./_head.html', {
+        "path": "../..",
+        "title": "MeetFlow - Dashboard"
+    })
+</head>
+
+<body data-protected data-root="../..">
+
+        <!-- NOTICE: You can use the _analytics.html partial to include production code specific code & trackers -->
+        @@if (environment === 'production') {
+            @@include('./_analytics_body.html')
+        }
+
+        @@include('./dashboard/_nav.html', {
+            "path": "../.."
+        })
+
+        @@include('./dashboard/_sidenav.html', {
+            "path": "../..",
+            "page": "dashboard",
+            "page_group": "dashboard"
+        })
+    
+        <main class="content">
+
+            @@include('./dashboard/_topbar.html', {
+                "path": "../.."
+            })
+
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
+                <div class="d-block mb-4 mb-md-0">
+                    <h1 class="h4">Dashboard</h1>
+                    <p class="mb-0">Welcome back, <span data-user-first-name></span>. Here is your meeting overview.</p>
+                </div>
+                <a href="../add-meeting.html" class="btn btn-gray-800 d-inline-flex align-items-center">Add Meeting</a>
+            </div>
+            <div class="row">
+                <div class="col-12 col-sm-6 col-xl-3 mb-4">
+                    <div class="card border-0 shadow"><div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-shape icon-shape-primary rounded me-4"><svg class="icon" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2 6a2 2 0 012-2h7a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"></path></svg></div>
+                            <div><h2 class="h6 text-gray-400 mb-0">Total Meetings</h2><h3 class="fw-extrabold mb-0" data-stat="total">0</h3></div>
+                        </div>
+                    </div></div>
+                </div>
+                <div class="col-12 col-sm-6 col-xl-3 mb-4">
+                    <div class="card border-0 shadow"><div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-shape icon-shape-secondary rounded me-4"><svg class="icon" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"></path></svg></div>
+                            <div><h2 class="h6 text-gray-400 mb-0">Upcoming Meetings</h2><h3 class="fw-extrabold mb-0" data-stat="upcoming">0</h3></div>
+                        </div>
+                    </div></div>
+                </div>
+                <div class="col-12 col-sm-6 col-xl-3 mb-4">
+                    <div class="card border-0 shadow"><div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-shape icon-shape-tertiary rounded me-4"><svg class="icon" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path></svg></div>
+                            <div><h2 class="h6 text-gray-400 mb-0">Meetings Today</h2><h3 class="fw-extrabold mb-0" data-stat="today">0</h3></div>
+                        </div>
+                    </div></div>
+                </div>
+                <div class="col-12 col-sm-6 col-xl-3 mb-4">
+                    <div class="card border-0 shadow"><div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-shape icon-shape-danger rounded me-4"><svg class="icon" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg></div>
+                            <div><h2 class="h6 text-gray-400 mb-0">Missed Meetings</h2><h3 class="fw-extrabold mb-0" data-stat="missed">0</h3></div>
+                        </div>
+                    </div></div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 col-xl-8">
+                    <div class="card border-0 shadow mb-4">
+                        <div class="card-header"><div class="row align-items-center">
+                            <div class="col"><h2 class="fs-5 fw-bold mb-0">Upcoming meetings</h2></div>
+                            <div class="col text-end"><a href="../upcoming.html" class="btn btn-sm btn-secondary">See all</a></div>
+                        </div></div>
+                        <div class="table-responsive">
+                            <table class="table align-items-center table-flush">
+                                <thead class="thead-light"><tr>
+                                    <th class="border-bottom" scope="col">Meeting</th><th class="border-bottom" scope="col">Date &amp; time</th>
+                                    <th class="border-bottom" scope="col">Status</th><th class="border-bottom text-end" scope="col">Action</th>
+                                </tr></thead>
+                                <tbody id="upcomingBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card border-0 shadow mb-4">
+                        <div class="card-header border-bottom d-flex align-items-center justify-content-between">
+                            <h2 class="fs-5 fw-bold mb-0">Recent activity</h2><a href="../history.html" class="btn btn-sm btn-secondary">History</a>
+                        </div>
+                        <div class="card-body"><ul class="list-group list-group-flush list my--3" id="activityList"></ul></div>
+                    </div>
+                </div>
+                <div class="col-12 col-xl-4">
+                    <div class="card border-0 shadow mb-4">
+                        <div class="card-header border-bottom"><h2 class="fs-5 fw-bold mb-0">Platform distribution</h2></div>
+                        <div class="card-body">
+                            <div class="ct-chart-platforms ct-square mb-3" id="platformChart"></div>
+                            <div id="platformLegend"></div>
+                        </div>
+                    </div>
+                    <div class="card border-0 shadow mb-4">
+                        <div class="card-header border-bottom"><h2 class="fs-5 fw-bold mb-0">Quick actions</h2></div>
+                        <div class="card-body d-grid gap-2">
+                            <a href="../add-meeting.html" class="btn btn-gray-800">Add a meeting</a>
+                            <a href="../meetings.html" class="btn btn-outline-gray-600">View all meetings</a>
+                            <a href="../assistant.html" class="btn btn-outline-gray-600">Ask the Smart Assistant</a>
+                        </div>
+                    </div>
+                    <div class="card border-0 shadow mb-4" id="detectionCard">
+                        <div class="card-header border-bottom"><h2 class="fs-5 fw-bold mb-0">Link detection <span class="badge bg-warning text-dark ms-1">Demo</span></h2></div>
+                        <div class="card-body">
+                            <p class="small text-gray-600">A web page cannot read WhatsApp or other app notifications. The Android app will do that later, with your permission. Until then, try the same logic here.</p>
+                            <button type="button" class="btn btn-secondary w-100 mb-3" id="simulateBtn">Simulate a detected link</button>
+                            <form id="pasteForm" novalidate>
+                                <label for="pasteMessage" class="small">Or paste a message containing a meeting link</label>
+                                <textarea class="form-control mb-2" id="pasteMessage" name="message" rows="3" placeholder="Team sync at 3pm https://meet.google.com/abc-defg-hij"></textarea>
+                                <div class="invalid-feedback"></div>
+                                <button type="submit" class="btn btn-outline-gray-600 w-100">Detect from message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @@include('./dashboard/_footer.html', {
+                "path": "../..",
+                "classes": "text-dark"
+            })
+        </main>
+
+    @@include('./_scripts.html', {
+        "path": "../.."
+    })
+    
+    <script src="../../assets/js/meetflow/pages/dashboard.js"></script>
+</body>
+
+</html>
